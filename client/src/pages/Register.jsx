@@ -27,7 +27,7 @@ function Register() {
 
     try {
       await axios.post(
-        'http://localhost:5000/api/auth/register',
+        'https://authentication-system-9m43.onrender.com/api/auth/register',
         form
       );
 

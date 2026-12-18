@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -15,11 +16,14 @@ function Dashboard() {
       return;
     }
 
-    axios.get('http://localhost:5000/api/dashboard', {
-      headers: {
-        Authorization: `Bearer ${token}`
+    axios.get(
+      'https://authentication-system-9m43.onrender.com/api/dashboard',
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       }
-    })
+    )
       .then((response) => {
         setUser(response.data.user);
         setMessage('');
