@@ -224,3 +224,39 @@ body {
   font-size: 18px;
   box-shadow: none !important;
 }
+
+.password-wrapper {
+  position: relative;
+  display: block;
+  width: 100%;
+  flex: none;
+}
+
+.password-wrapper input {
+  width: 100%;
+  height: 51px;
+  padding: 0 50px 0 16px;
+}
+
+.auth-card .password-wrapper .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: auto;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 5px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.auth-card .password-wrapper .password-toggle:hover {
+  transform: translateY(-50%);
+  box-shadow: none;
+}

@@ -4,7 +4,14 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 function Dashboard() {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('user')) || null;
+    } catch {
+      return null;
+    }
+  });
+
   const [message, setMessage] = useState('Loading...');
   const navigate = useNavigate();
 
@@ -25,10 +32,14 @@ function Dashboard() {
       }
     )
       .then((response) => {
-        setUser(response.data.user);
+        const loggedInUser = response.data.user;
+
+        setUser(loggedInUser);
+        localStorage.setItem('user', JSON.stringify(loggedInUser));
         setMessage('');
       })
       .catch(() => {
+        setMessage('Unable to load dashboard. Please login again.');
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         navigate('/login');
@@ -50,7 +61,9 @@ function Dashboard() {
 
         {user && (
           <>
-            <h2>Hello, {user.username}!</h2>
+            <h2>
+              Hello, {user.username || user.name || 'User'}!
+            </h2>
             <p>Email: {user.email}</p>
             <p>You have successfully logged in.</p>
           </>
