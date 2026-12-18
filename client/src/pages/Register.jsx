@@ -10,6 +10,7 @@ function Register() {
     password: ''
   });
 
+  const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -72,15 +73,26 @@ function Register() {
           />
 
           <label>Password</label>
-          <input
-            type="password"
-            name="password"
-            placeholder="Minimum 6 characters"
-            value={form.password}
-            onChange={handleChange}
-            minLength={6}
-            required
-          />
+
+          <div className="password-wrapper">
+            <input
+              type={showPassword ? 'text' : 'password'}
+              name="password"
+              placeholder="Minimum 6 characters"
+              value={form.password}
+              onChange={handleChange}
+              minLength={6}
+              required
+            />
+
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? '🙈' : '👁️'}
+            </button>
+          </div>
 
           {message && (
             <p className={isSuccess ? 'success-message' : 'error-message'}>

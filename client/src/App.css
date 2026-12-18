@@ -201,3 +201,26 @@ body {
   text-align: center;
   margin-top: 10px;
 }
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 50px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent !important;
+  border: none !important;
+  padding: 5px !important;
+  width: auto !important;
+  cursor: pointer;
+  font-size: 18px;
+  box-shadow: none !important;
+}
