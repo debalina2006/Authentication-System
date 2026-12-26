@@ -28,7 +28,7 @@ function Register() {
 
     try {
       await axios.post(
-        'https://authentication-system-9m43.onrender.com/api/auth/register',
+        'https://authentication-system-1-2anr.onrender.com/api/auth/register',
         form
       );
 
@@ -37,6 +37,8 @@ function Register() {
       setForm({ username: '', email: '', password: '' });
 
     } catch (error) {
+      console.error('Registration Error:', error);
+
       setMessage(
         error.response?.data?.message || 'Registration failed.'
       );
