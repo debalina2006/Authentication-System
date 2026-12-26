@@ -24,7 +24,7 @@ function Dashboard() {
     }
 
     axios.get(
-      'https://authentication-system-9m43.onrender.com/api/dashboard',
+      'https://authentication-system-1-2anr.onrender.com/api/dashboard',
       {
         headers: {
           Authorization: `Bearer ${token}`
